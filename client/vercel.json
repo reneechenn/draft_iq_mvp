@@ -5,6 +5,22 @@
   "outputDirectory": "build",
   "rewrites": [
     {
+      "source": "/auth/:path*",
+      "destination": "https://draftiq-rc-server.onrender.com/auth/:path*"
+    },
+    {
+      "source": "/leagues/:path*",
+      "destination": "https://draftiq-rc-server.onrender.com/leagues/:path*"
+    },
+    {
+      "source": "/players/:path*",
+      "destination": "https://draftiq-rc-server.onrender.com/players/:path*"
+    },
+    {
+      "source": "/draft-sessions/:path*",
+      "destination": "https://draftiq-rc-server.onrender.com/draft-sessions/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -13,13 +29,19 @@
     {
       "source": "/index.html",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
     },
     {
       "source": "/static/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
