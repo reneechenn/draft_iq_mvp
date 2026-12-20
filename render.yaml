@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: draftiq-rc-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      # MongoDB Atlas connection string (mongodb+srv://...)
+      - key: MONGODB_CONNECT
+        sync: false
+      # URL of your draftiq-player-api Render service, e.g. https://draftiq-player-api.onrender.com
+      - key: PLAYER_API_URL
+        sync: false
+      # The API_LICENSE_KEY value Render generated for draftiq-player-api
+      - key: PLAYER_API_KEY
+        sync: false
+      # Your Vercel site URL, e.g. https://draft-iq-mvp.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
